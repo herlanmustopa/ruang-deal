@@ -6,15 +6,7 @@ on:
     paths: ["apps/web/**", ".github/workflows/web.yml"]
   pull_request:
     paths: ["apps/web/**", ".github/workflows/web.yml"]
-  # Deploy is manual until GitHub Pages is switched to "GitHub Actions" as its source
-  # (Settings → Pages → Build and deployment). The vanilla demo keeps serving from
-  # the branch until then.
   workflow_dispatch:
-    inputs:
-      deploy:
-        description: "Deploy to GitHub Pages (demo at /, Next.js at /v2/)"
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -50,8 +42,9 @@ jobs:
           path: apps/web/test-results/
           retention-days: 7
 
+  # Requires Settings → Pages → Build and deployment → Source: "GitHub Actions".
   deploy:
-    if: github.event_name == 'workflow_dispatch' && inputs.deploy
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
     needs: check
     runs-on: ubuntu-latest
     permissions:
@@ -60,6 +53,12 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: apps/web
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -67,19 +66,14 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
-      - name: Build Next.js export under /<repo>/v2
-        working-directory: apps/web
+      - run: npm ci
+      - name: Build static export under /<repo>
         env:
-          BASE_PATH: /${{ github.event.repository.name }}/v2
-        run: npm ci && npm run build
-      - name: Assemble site (vanilla demo at root, Next.js at v2/)
-        run: |
-          mkdir -p _site/v2
-          cp -r index.html style.css app.js data.js icons.js assets .nojekyll _site/
-          cp -r apps/web/out/. _site/v2/
+          BASE_PATH: /${{ github.event.repository.name }}
+        run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: apps/web/out
       - id: deployment
         uses: actions/deploy-pages@v4

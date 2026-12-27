@@ -39,6 +39,7 @@ createServer((req, res) => {
   }
   const status = isFile(file) ? 200 : 404;
   if (status === 404) file = join(root, "404.html");
+  if (!isFile(file)) return res.writeHead(404, { "Content-Type": "text/plain" }).end("Not found");
   res.writeHead(status, { "Content-Type": types[extname(file)] ?? "application/octet-stream" });
   createReadStream(file).pipe(res);
 }).listen(port, "127.0.0.1", () => console.log(`Serving ${root} at http://127.0.0.1:${port}/`));

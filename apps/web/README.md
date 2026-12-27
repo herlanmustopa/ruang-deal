@@ -1,6 +1,6 @@
 # Ruang Deal — Web (Next.js)
 
-Port Next.js dari demo portal investor di root repo. Fitur, tampilan, dan angkanya setara dengan demo: daftar peluang, pencarian, filter, urutan, aset tersimpan, kajian empat tab, tiga skenario arus kas, dan perbandingan dua aset. Semua data masih fiktif.
+Portal investor Ruang Deal. Versi ini menggantikan demo vanilla JS (commit `04589d7`); fitur, tampilan, dan angkanya setara dengan demo itu: daftar peluang, pencarian, filter, urutan, aset tersimpan, kajian empat tab, tiga skenario arus kas, dan perbandingan dua aset. Semua data masih fiktif.
 
 Stack sesuai "02 · React vs Next.js dan arsitektur Go": Next.js App Router, TypeScript, dan Tailwind CSS v4. Untuk sekarang aplikasi di-build sebagai **static export** (`output: 'export'`) dan belum membutuhkan server. Setelah API Go tersedia, aplikasi akan pindah ke proses Node di belakang Nginx.
 
@@ -59,7 +59,7 @@ scripts/              server statis lokal dan perbaikan export di Windows
 - **Pencarian dan filter** bertahan saat membuka kajian lalu kembali. Posisi gulir juga dipulihkan. Pindah ke daftar lain mengosongkannya, sama seperti di demo.
 - **Static export** tidak mendukung `cacheComponents` dan `partialPrefetching`, jadi keduanya dimatikan di `next.config.ts`.
 - **Windows.** Next.js 16.5 menulis file prefetch per segmen ke folder bertingkat di Windows, sehingga prefetch mendapat 404 dan navigasi kadang macet. `scripts/fix-segment-files.mjs` berjalan setelah `next build` untuk meratakannya. Di Linux dan macOS skrip ini tidak melakukan apa pun.
-- **basePath.** Atur `BASE_PATH=/ruang-deal/v2` saat build untuk disajikan dari subdirektori. Workflow `.github/workflows/web.yml` melakukannya untuk GitHub Pages.
+- **basePath.** Atur `BASE_PATH=/ruang-deal` saat build untuk disajikan dari subdirektori. Workflow `.github/workflows/web.yml` melakukannya saat deploy ke GitHub Pages.
 
 ## Lisensi aset
 

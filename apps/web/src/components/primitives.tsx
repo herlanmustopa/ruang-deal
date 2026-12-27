@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Calendar, MapPin } from "lucide-react";
 import type { ReactNode } from "react";
-import architecture from "@/assets/architecture.webp";
+import architecture from "@/assets/images/architecture.webp";
 import { project } from "@/lib/finance";
 import { DATA_DATE, money, statusLabel, years } from "@/lib/format";
 import type { Deal, ScenarioIndex } from "@/lib/types";
