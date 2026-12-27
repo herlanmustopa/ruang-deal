@@ -29,6 +29,10 @@ Preferensi tampilan, aset tersimpan, dan pasangan pembanding tersimpan di peramb
 3. Pilih Bandingkan aset dan tambahkan Cikarang Logistics Park. Skenario konservatif tetap aktif.
 4. Ubah tema, simpan satu aset, kemudian buka kembali halaman untuk memeriksa preferensi lokal.
 
+## Versi Next.js
+
+Revamp ke Next.js App Router + TypeScript + Tailwind ada di [`apps/web/`](apps/web/README.md), sesuai rencana produk 2027. Demo di root tetap tayang di GitHub Pages sampai versi Next.js siap. Workflow `web` menjalankan lint, typecheck, uji unit, build, dan Playwright. Workflow yang sama juga bisa men-deploy demo di `/` dan versi Next.js di `/v2/` setelah sumber GitHub Pages diubah ke **GitHub Actions**.
+
 ## Atribusi
 
 Font Inter dan Fraunces menggunakan SIL Open Font License. Ikon berasal dari Lucide. Teks lisensi tersedia dalam direktori `assets/`.

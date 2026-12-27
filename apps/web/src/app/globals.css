@@ -1,0 +1,371 @@
+@import "tailwindcss";
+
+/* Theme and text size live on <html>: data-theme="dark" and class "large". */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@custom-variant large (&:where(.large, .large *));
+
+/* Design tokens from the GitHub Pages demo (style.css @ 04589d7). */
+:root {
+  color-scheme: light;
+  --page: #f7f9fc;
+  --paper: #fff;
+  --ink: #091832;
+  --muted: #536379;
+  --sub: #283c56;
+  --line: #d5dde7;
+  --line2: #bbc6d5;
+  --blue: #0866db;
+  --accent: #0858b5;
+  --navy: #0b2346;
+  --contrast: #fff;
+  --hover: #edf3fa;
+  --ok: #126033;
+  --good: #e5f5eb;
+  --pending: #7a4808;
+  --warn: #fff3d8;
+  --green: #149555;
+  --amber: #c97d00;
+  --gap: clamp(22px, 2.2vw, 36px);
+  --edge: clamp(16px, 4vw, 76px);
+  --shell: 1428px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0a1726;
+  --paper: #101f31;
+  --ink: #f4f7fc;
+  --muted: #b0c2d6;
+  --sub: #d0dfed;
+  --line: #30425a;
+  --line2: #546781;
+  --blue: #53aaff;
+  --accent: #8dc2ff;
+  --navy: #f1f6fc;
+  --contrast: #0a192d;
+  --hover: #192d42;
+  --ok: #b4f8d7;
+  --good: #123d32;
+  --pending: #ffdc9b;
+  --warn: #45331d;
+  --green: #79ebb2;
+  --amber: #edb95e;
+}
+:root.large {
+  font-size: 113%;
+}
+@media (max-width: 970px) {
+  :root {
+    --edge: 3.2vw;
+  }
+}
+@media (max-width: 720px) {
+  :root {
+    --edge: clamp(14px, 4.25vw, 26px);
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-sub: var(--sub);
+  --color-line: var(--line);
+  --color-line2: var(--line2);
+  --color-blue: var(--blue);
+  --color-accent: var(--accent);
+  --color-navy: var(--navy);
+  --color-contrast: var(--contrast);
+  --color-hover: var(--hover);
+  --color-ok: var(--ok);
+  --color-good: var(--good);
+  --color-pending: var(--pending);
+  --color-warn: var(--warn);
+  --color-green: var(--green);
+  --color-amber: var(--amber);
+  --font-sans: var(--font-inter), Inter, Arial, sans-serif;
+  --font-serif: var(--font-fraunces), Fraunces, Georgia, serif;
+  --spacing-gap: var(--gap);
+  --spacing-edge: var(--edge);
+}
+
+/* The demo's media queries, named so `max-laptop:` means max-width 970px. */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-tiny: 351px;
+  --breakpoint-small: 391px;
+  --breakpoint-phone: 461px;
+  --breakpoint-phablet: 721px;
+  --breakpoint-tablet: 801px;
+  --breakpoint-laptop: 971px;
+  --breakpoint-wide: 1161px;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 90px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font: 400 1rem/1.55 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.015em;
+  }
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.039em;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(2rem, 3.25vw, 3.2rem);
+  }
+  h2 {
+    font-size: clamp(1.65rem, 2.65vw, 2.65rem);
+  }
+  h3 {
+    font-size: 1.54rem;
+  }
+  @media (max-width: 720px) {
+    h1 {
+      font-size: clamp(1.6rem, 6.5vw, 2.18rem);
+    }
+  }
+  button,
+  a,
+  input,
+  select {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  button {
+    cursor: pointer;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  button,
+  a,
+  select {
+    transition:
+      background-color 0.16s,
+      color 0.16s,
+      box-shadow 0.16s;
+  }
+  :focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+  }
+  main:focus {
+    outline: none;
+  }
+  svg {
+    width: 1.25em;
+    height: 1.25em;
+    flex-shrink: 0;
+  }
+  button svg {
+    pointer-events: none;
+  }
+  dialog::backdrop {
+    background: #0311257d;
+    backdrop-filter: blur(4px);
+  }
+  summary {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Status dot before .data and .tag labels. */
+  .dot::before {
+    content: "";
+    width: 0.52em;
+    height: 0.52em;
+    border-radius: 100%;
+    background: currentColor;
+    opacity: 0.8;
+    flex-shrink: 0;
+  }
+  .tag::before {
+    content: "";
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 100%;
+    background: var(--green);
+    flex-shrink: 0;
+  }
+  .tag.conditional::before {
+    background: var(--amber);
+  }
+  @media (max-width: 350px) {
+    .pairgrid .tag::before {
+      display: none;
+    }
+  }
+
+  /*
+   * Six original photographs share one image (3 rows: 1, 2 and 3 panes).
+   * Each .scene viewport shows one pane, sized with container query units.
+   */
+  .scene {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    container-type: size;
+    background: #c0ccdb;
+    isolation: isolate;
+  }
+  .scene img {
+    position: absolute;
+    max-width: none;
+    height: auto;
+    width: max(101cqw, 305cqh);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -25%);
+    pointer-events: none;
+  }
+  .scene.cikarang img,
+  .scene.setiabudi img {
+    width: max(202cqw, 614cqh);
+    transform: translate(-25%, -62.4%);
+  }
+  .scene.setiabudi img {
+    transform: translate(-75%, -62.4%);
+  }
+  .scene.sima img,
+  .scene.braga img,
+  .scene.bogor img {
+    width: max(306cqw, 614cqh);
+    transform: translate(-16.67%, -87.5%);
+  }
+  .scene.braga img {
+    transform: translate(-50%, -87.5%);
+  }
+  .scene.bogor img {
+    transform: translate(-83.33%, -87.5%);
+  }
+  .detail-photo .scene.dago img {
+    left: 62%;
+    transform: translate(-62%, -25%);
+  }
+  @media (max-width: 720px) {
+    .detail-photo .scene.dago img {
+      left: 93%;
+      transform: translate(-93%, -25%);
+    }
+  }
+
+  /* Featured carousel */
+  .hero-shade {
+    background:
+      linear-gradient(90deg, #06172cee 0%, #06192df5 15%, #071a30da 28%, #0b223561 45%, transparent 62%),
+      linear-gradient(0deg, #05152744, transparent 38%);
+  }
+  .hero-shade::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 50%;
+    height: 70%;
+    background: radial-gradient(ellipse at right bottom, #020d1d8c, transparent 63%);
+  }
+  @media (min-width: 721px) {
+    .hero > .scene:not(.dago) + .hero-shade {
+      background: linear-gradient(90deg, #06172c 0%, #06192de8 22%, #06192dab 43%, #06192d00 74%);
+    }
+    .hero > .scene:not(.dago) img {
+      width: max(201.8cqw, 614cqh);
+    }
+  }
+  @media (max-width: 970px) {
+    .hero-shade {
+      background: linear-gradient(90deg, #06172cf5 0%, #06192de8 22%, #071a30bc 44%, #0b223535 72%, transparent);
+    }
+    .hero > .scene.dago img {
+      left: 57%;
+      transform: translate(-57%, -25%);
+    }
+  }
+  @media (max-width: 720px) {
+    .hero > .scene.dago img {
+      left: 92%;
+      transform: translate(-92%, -25%);
+    }
+    .hero-shade {
+      background: linear-gradient(180deg, transparent 12%, #071a3028 24%, #071a30d9 46%, #071a30 57%);
+    }
+  }
+  .kicker::before {
+    content: "";
+    width: 2.53em;
+    height: 2px;
+    background: currentColor;
+  }
+
+  /* Divider before the profile control and the data date. */
+  .divider-before::before {
+    content: "";
+    width: 1px;
+    height: 1.85rem;
+    background: var(--line2);
+  }
+  @media (max-width: 720px) {
+    .divider-before::before {
+      height: 1.5rem;
+    }
+  }
+
+  /* Active underline for nav links and tabs. */
+  .current::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--blue);
+  }
+  @media (max-width: 720px) {
+    .current::after {
+      height: 3px;
+    }
+  }
+
+  .switch::before {
+    content: "";
+    width: 22px;
+    height: 22px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px #00153040;
+  }
+
+  .doc summary::-webkit-details-marker {
+    display: none;
+  }
+  .doc[open] summary svg:last-child {
+    transform: rotate(180deg);
+  }
+}
